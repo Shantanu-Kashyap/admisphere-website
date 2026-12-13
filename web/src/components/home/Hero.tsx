@@ -41,7 +41,7 @@ export function Hero({ featured: featuredUniversities }: { featured: University[
             animate={{ opacity: 1, y: 0 }}
             className="inline-flex items-center gap-2 rounded-full border border-gold-300/30 bg-gold-300/10 px-3.5 py-1.5 text-xs font-bold tracking-wide text-gold-200"
           >
-            <Sparkles className="size-3.5" /> Admissions 2026–27 · Free first counselling
+            <Sparkles className="size-3.5" /> Your Ambition. Our Guidance. Your Future.
           </motion.p>
 
           <motion.h1

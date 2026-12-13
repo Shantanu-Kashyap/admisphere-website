@@ -15,6 +15,8 @@ export const site = {
   hours: "Mon – Sat, 10:00 AM – 7:00 PM",
   year: 2026,
   linkedin: "https://www.linkedin.com/in/admisphere-educational-advisory-58b205456",
+  instagram: "https://www.instagram.com/admisphere.careers/",
+  instagramHandle: "@admisphere.careers",
 } as const;
 
 export const whatsappLink = (text = "Hi Admisphere, I'd like guidance on admissions.") =>

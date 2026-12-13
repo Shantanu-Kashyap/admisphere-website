@@ -7,12 +7,14 @@ import { indianStates, partnershipOptions } from "@/lib/data/content";
 import { partnerSchema } from "@/lib/validation";
 import { Field, FormError, FormSuccess, Honeypot, Select, SubmitButton } from "./fields";
 import { submitLead } from "./submitLead";
+import { useTurnstile } from "./Turnstile";
 
 const institutionTypes = ["University", "College", "Business School", "School", "Coaching / Training Institute", "Other"];
 
 export function PartnerForm() {
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
+  const turnstile = useTurnstile();
   const {
     register,
     handleSubmit,
@@ -33,7 +35,8 @@ export function PartnerForm() {
   const onSubmit = handleSubmit(async (data, e) => {
     const form = e?.target as HTMLFormElement | undefined;
     setError(null);
-    const res = await submitLead("partner", data, form);
+    const res = await submitLead("partner", data, { form, token: turnstile.token });
+    turnstile.reset();
     if (res.ok) setDone(true);
     else setError(res.error);
   });
@@ -87,6 +90,7 @@ export function PartnerForm() {
         <textarea className="field min-h-24 resize-y" placeholder="Tell us about your programmes and goals (optional)" {...register("message")} />
       </Field>
 
+      {turnstile.widget}
       <FormError message={error} />
       <div className="flex justify-end">
         <SubmitButton pending={isSubmitting}>Send Partnership Request</SubmitButton>

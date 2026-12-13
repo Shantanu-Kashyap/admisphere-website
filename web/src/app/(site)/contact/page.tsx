@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { site, whatsappLink } from "@/lib/site";
 import { PageHero } from "@/components/ui/PageHero";
-import { LinkedInIcon } from "@/components/ui/LinkedInIcon";
+import { InstagramIcon, LinkedInIcon } from "@/components/ui/SocialIcons";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { FaqSection } from "@/components/home/Sections";
 
@@ -15,6 +15,7 @@ const cards = [
   { icon: Phone, title: "Call Us", text: site.hours, value: `+91 ${site.phones[0]} | ${site.phones[1]}`, href: `tel:+91${site.phones[0]}` },
   { icon: Mail, title: "Email Us", text: "Drop us a line anytime — we reply within 24 hours.", value: site.email, href: `mailto:${site.email}` },
   { icon: MessageCircle, title: "WhatsApp", text: "Quickest way to reach a counsellor.", value: "Chat now", href: whatsappLink() },
+  { icon: InstagramIcon, title: "Instagram", text: "Admission tips, updates and opportunities.", value: site.instagramHandle, href: site.instagram },
   { icon: LinkedInIcon, title: "LinkedIn", text: "Follow us for admission updates and opportunities.", value: "Admisphere Educational Advisory", href: site.linkedin },
 ];
 

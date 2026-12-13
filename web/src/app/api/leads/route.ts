@@ -2,8 +2,9 @@ import { NextResponse, type NextRequest } from "next/server";
 import { CV_MAX_BYTES, isAllowedCv, leadSchemas, type LeadType } from "@/lib/validation";
 import { emailLead } from "@/lib/server/notify";
 import { markEmailed, saveLead } from "@/lib/server/leads";
+import { verifyTurnstile } from "@/lib/server/turnstile";
 
-// Best-effort per-instance throttle; Cloudflare Turnstile is added in Phase 3.
+// Best-effort per-instance throttle on top of Cloudflare Turnstile.
 const hits = new Map<string, number[]>();
 function limited(ip: string) {
   const now = Date.now();
@@ -26,6 +27,10 @@ export async function POST(req: NextRequest) {
 
   // Honeypot filled → silently accept and drop.
   if (form.get("company_website")) return NextResponse.json({ ok: true });
+
+  if (!(await verifyTurnstile(form.get("turnstile") as string | null, ip))) {
+    return NextResponse.json({ error: "Verification failed — please refresh the page and try again." }, { status: 403 });
+  }
 
   const type = String(form.get("type")) as LeadType;
   const schema = leadSchemas[type];

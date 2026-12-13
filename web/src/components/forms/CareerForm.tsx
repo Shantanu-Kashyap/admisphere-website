@@ -10,6 +10,7 @@ import { CV_MAX_BYTES, careerSchema, isAllowedCv } from "@/lib/validation";
 import { cn } from "@/lib/utils";
 import { Field, FormError, FormSuccess, Honeypot, Select, SubmitButton } from "./fields";
 import { submitLead } from "./submitLead";
+import { useTurnstile } from "./Turnstile";
 
 const experienceOptions = ["Fresher / Student", "Less than 1 year", "1 – 2 years", "2 – 5 years", "5+ years"];
 
@@ -31,6 +32,7 @@ export function CareerForm({
   const [drag, setDrag] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
+  const turnstile = useTurnstile();
   const {
     register,
     handleSubmit,
@@ -76,7 +78,8 @@ export function CareerForm({
     const form = e?.target as HTMLFormElement | undefined;
     if (!file) return setFileError("Please attach your CV.");
     setError(null);
-    const res = await submitLead("career", data, form, file);
+    const res = await submitLead("career", data, { form, file, token: turnstile.token });
+    turnstile.reset();
     if (res.ok) setDone(true);
     else setError(res.error);
   });
@@ -167,6 +170,7 @@ export function CareerForm({
         <textarea className="field min-h-24 resize-y" placeholder="A few lines about you and what you're looking for (optional)" {...register("message")} />
       </Field>
 
+      {turnstile.widget}
       <FormError message={error} />
       <div className="flex flex-col-reverse items-center gap-4 sm:flex-row sm:justify-between">
         <p className="text-xs text-muted">Selection is subject to the employer&apos;s process. No job or placement guarantee.</p>

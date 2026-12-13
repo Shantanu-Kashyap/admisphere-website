@@ -8,6 +8,7 @@ import { indianStates, programLevels } from "@/lib/data/content";
 import { enquirySchema } from "@/lib/validation";
 import { Field, FormError, FormSuccess, Honeypot, Select, SubmitButton } from "./fields";
 import { submitLead } from "./submitLead";
+import { useTurnstile } from "./Turnstile";
 
 export function EnquiryForm({
   university,
@@ -23,6 +24,7 @@ export function EnquiryForm({
   const listId = useId();
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
+  const turnstile = useTurnstile();
   const {
     register,
     handleSubmit,
@@ -56,7 +58,8 @@ export function EnquiryForm({
   const onSubmit = handleSubmit(async (data, e) => {
     const form = e?.target as HTMLFormElement | undefined;
     setError(null);
-    const res = await submitLead("enquiry", data, form);
+    const res = await submitLead("enquiry", data, { form, token: turnstile.token });
+    turnstile.reset();
     if (res.ok) setDone(true);
     else setError(res.error);
   });
@@ -111,6 +114,7 @@ export function EnquiryForm({
         <textarea className="field min-h-24 resize-y" placeholder="Anything you'd like us to know (optional)" {...register("message")} />
       </Field>
 
+      {turnstile.widget}
       <FormError message={error} />
       <div className="flex flex-col-reverse items-center gap-4 sm:flex-row sm:justify-between">
         <p className="text-xs text-muted">By submitting, you agree to be contacted by Admisphere by call, SMS, email or WhatsApp.</p>

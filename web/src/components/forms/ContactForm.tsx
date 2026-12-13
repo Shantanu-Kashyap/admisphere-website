@@ -6,12 +6,14 @@ import { useForm } from "react-hook-form";
 import { contactSchema } from "@/lib/validation";
 import { Field, FormError, FormSuccess, Honeypot, Select, SubmitButton } from "./fields";
 import { submitLead } from "./submitLead";
+import { useTurnstile } from "./Turnstile";
 
 const topics = ["Admission guidance", "Course / university query", "Jobs & internships", "Partnership", "Feedback", "Other"];
 
 export function ContactForm() {
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
+  const turnstile = useTurnstile();
   const {
     register,
     handleSubmit,
@@ -38,7 +40,8 @@ export function ContactForm() {
   const onSubmit = handleSubmit(async (data, e) => {
     const form = e?.target as HTMLFormElement | undefined;
     setError(null);
-    const res = await submitLead("contact", data, form);
+    const res = await submitLead("contact", data, { form, token: turnstile.token });
+    turnstile.reset();
     if (res.ok) setDone(true);
     else setError(res.error);
   });
@@ -63,6 +66,7 @@ export function ContactForm() {
       <Field label="Message" required error={errors.message}>
         <textarea className="field min-h-32 resize-y" placeholder="How can we help you?" aria-invalid={!!errors.message} {...register("message")} />
       </Field>
+      {turnstile.widget}
       <FormError message={error} />
       <div className="flex justify-end">
         <SubmitButton pending={isSubmitting}>Send Message</SubmitButton>

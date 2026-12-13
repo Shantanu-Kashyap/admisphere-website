@@ -8,10 +8,12 @@ import { budgets, examStatuses, indianStates, qualifications } from "@/lib/data/
 import { registrationSchema } from "@/lib/validation";
 import { Field, FormError, FormSuccess, Honeypot, Select, SubmitButton } from "./fields";
 import { submitLead } from "./submitLead";
+import { useTurnstile } from "./Turnstile";
 
 export function RegistrationForm() {
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
+  const turnstile = useTurnstile();
   const {
     register,
     handleSubmit,
@@ -38,7 +40,8 @@ export function RegistrationForm() {
   const onSubmit = handleSubmit(async (data, e) => {
     const form = e?.target as HTMLFormElement | undefined;
     setError(null);
-    const res = await submitLead("registration", data, form);
+    const res = await submitLead("registration", data, { form, token: turnstile.token });
+    turnstile.reset();
     if (res.ok) {
       setDone(true);
       form?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -94,6 +97,7 @@ export function RegistrationForm() {
         </Field>
       </fieldset>
 
+      {turnstile.widget}
       <FormError message={error} />
       <div className="flex flex-col-reverse items-center gap-4 sm:flex-row sm:justify-between">
         <p className="text-xs text-muted">We&apos;ll only use your details to guide you. Admission decisions rest with the institutions.</p>

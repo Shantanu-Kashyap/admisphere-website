@@ -3,7 +3,7 @@ import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { footerLinks, site, whatsappLink } from "@/lib/site";
 import { streams } from "@/lib/data/streams";
 import { Logo } from "@/components/ui/Logo";
-import { LinkedInIcon } from "@/components/ui/LinkedInIcon";
+import { InstagramIcon, LinkedInIcon } from "@/components/ui/SocialIcons";
 
 export function Footer() {
   return (
@@ -52,15 +52,27 @@ export function Footer() {
             >
               <MessageCircle className="size-4" /> Chat on WhatsApp
             </a>
-            <a
-              href={site.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Admisphere on LinkedIn"
-              className="mt-6 ml-2 inline-flex items-center gap-2 rounded-full bg-[#0A66C2] px-5 py-2.5 text-sm font-bold text-white transition hover:brightness-110"
-            >
-              <LinkedInIcon className="size-4" /> LinkedIn
-            </a>
+            <div className="mt-6 flex items-center gap-3">
+              <span className="text-xs font-bold tracking-[0.18em] text-sea-300 uppercase">Follow us</span>
+              <a
+                href={site.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Admisphere on Instagram"
+                className="grid size-10 place-items-center rounded-full bg-gradient-to-br from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white transition hover:scale-105"
+              >
+                <InstagramIcon className="size-5" />
+              </a>
+              <a
+                href={site.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Admisphere on LinkedIn"
+                className="grid size-10 place-items-center rounded-full bg-[#0A66C2] text-white transition hover:scale-105"
+              >
+                <LinkedInIcon className="size-4.5" />
+              </a>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">

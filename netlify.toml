@@ -1,5 +1,4 @@
-# Netlify build settings. The Next.js app lives in /web; Netlify's Next.js
-# runtime is detected automatically.
+# Netlify build settings. The Next.js app lives in /web.
 [build]
   base = "web"
   command = "npm run build"
@@ -11,3 +10,10 @@
   # site), so secret scanning must not block builds for them. Real secrets —
   # SUPABASE_SECRET_KEY, RESEND_API_KEY, TURNSTILE_SECRET_KEY — stay scanned.
   SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SITE_URL,NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,NEXT_PUBLIC_TURNSTILE_SITE_KEY,ADMIN_EMAILS,EMAIL_FROM,LEADS_TO_EMAIL"
+
+# Framework auto-detection doesn't always fire when the app is in a
+# subdirectory; without the runtime Netlify publishes static files only and
+# every route 404s. Declaring it explicitly makes SSR, API routes and the
+# proxy work.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

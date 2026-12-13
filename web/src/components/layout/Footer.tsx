@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { footerLinks, site, whatsappLink } from "@/lib/site";
+import { footerLinks, mapsLink, site, whatsappLink } from "@/lib/site";
 import { streams } from "@/lib/data/streams";
 import { Logo } from "@/components/ui/Logo";
-import { InstagramIcon, LinkedInIcon } from "@/components/ui/SocialIcons";
+import { FacebookIcon, InstagramIcon, LinkedInIcon } from "@/components/ui/SocialIcons";
 
 export function Footer() {
   return (
@@ -37,11 +37,16 @@ export function Footer() {
                   {site.email}
                 </a>
               </li>
-              <li className="flex items-center gap-3">
-                <span className="grid size-9 place-items-center rounded-xl bg-white/5 text-gold-300">
-                  <MapPin className="size-4" />
-                </span>
-                {site.city}
+              <li>
+                <a href={mapsLink} target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 hover:text-white">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white/5 text-gold-300">
+                    <MapPin className="size-4" />
+                  </span>
+                  <span className="leading-relaxed">
+                    {site.address.line1},<br />
+                    {site.address.line2}, {site.address.city} {site.address.pin}
+                  </span>
+                </a>
               </li>
             </ul>
             <a
@@ -54,6 +59,15 @@ export function Footer() {
             </a>
             <div className="mt-6 flex items-center gap-3">
               <span className="text-xs font-bold tracking-[0.18em] text-sea-300 uppercase">Follow us</span>
+              <a
+                href={site.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Admisphere on Facebook"
+                className="grid size-10 place-items-center rounded-full bg-[#1877F2] text-white transition hover:scale-105"
+              >
+                <FacebookIcon className="size-5" />
+              </a>
               <a
                 href={site.instagram}
                 target="_blank"

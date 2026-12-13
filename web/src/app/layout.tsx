@@ -1,6 +1,26 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
 import { site } from "@/lib/site";
+
+const orgJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: site.legalName,
+  url: site.url,
+  logo: `${site.url}/brand/admisphere-logo.png`,
+  slogan: site.tagline,
+  email: site.email,
+  telephone: `+91${site.phones[0]}`,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: `${site.address.line1}, ${site.address.line2}`,
+    addressLocality: site.address.city,
+    addressRegion: site.address.state,
+    postalCode: site.address.pin,
+    addressCountry: "IN",
+  },
+  sameAs: [site.facebook, site.instagram, site.linkedin],
+};
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"] });
@@ -40,6 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${jakarta.variable} ${bricolage.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd).replace(/</g, "\\u003c") }} />
         {children}
       </body>
     </html>

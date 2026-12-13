@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { site, whatsappLink } from "@/lib/site";
+import { fullAddress, mapsEmbed, mapsLink, site, whatsappLink } from "@/lib/site";
 import { PageHero } from "@/components/ui/PageHero";
-import { InstagramIcon, LinkedInIcon } from "@/components/ui/SocialIcons";
+import { FacebookIcon, InstagramIcon, LinkedInIcon } from "@/components/ui/SocialIcons";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { FaqSection } from "@/components/home/Sections";
 
@@ -15,6 +15,7 @@ const cards = [
   { icon: Phone, title: "Call Us", text: site.hours, value: `+91 ${site.phones[0]} | ${site.phones[1]}`, href: `tel:+91${site.phones[0]}` },
   { icon: Mail, title: "Email Us", text: "Drop us a line anytime — we reply within 24 hours.", value: site.email, href: `mailto:${site.email}` },
   { icon: MessageCircle, title: "WhatsApp", text: "Quickest way to reach a counsellor.", value: "Chat now", href: whatsappLink() },
+  { icon: FacebookIcon, title: "Facebook", text: "Like our page for news and student stories.", value: "Admisphere on Facebook", href: site.facebook },
   { icon: InstagramIcon, title: "Instagram", text: "Admission tips, updates and opportunities.", value: site.instagramHandle, href: site.instagram },
   { icon: LinkedInIcon, title: "LinkedIn", text: "Follow us for admission updates and opportunities.", value: "Admisphere Educational Advisory", href: site.linkedin },
 ];
@@ -58,9 +59,13 @@ export default function ContactPage() {
                   <Clock className="size-3.5" /> {site.hours}
                 </span>
               </div>
+              <a href={mapsLink} target="_blank" rel="noopener noreferrer" className="block px-5 pb-4 text-sm leading-relaxed text-navy-800 hover:text-sea-700">
+                {fullAddress}
+                <span className="mt-1 block text-xs font-semibold text-sea-700">Get directions ↗</span>
+              </a>
               <iframe
-                title="Admisphere location — Patna, Bihar"
-                src="https://www.google.com/maps?q=Patna,Bihar&output=embed"
+                title="Admisphere office location"
+                src={mapsEmbed}
                 className="h-60 w-full border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

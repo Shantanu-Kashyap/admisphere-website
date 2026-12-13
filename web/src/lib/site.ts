@@ -12,11 +12,19 @@ export const site = {
   whatsapp: "919031076891",
   email: "admisphere.careers@gmail.com",
   city: "Patna, Bihar",
+  address: {
+    line1: "Sri Harileela Smriti Niwas, 5/1 Vivekanand Marg",
+    line2: "North S.K. Puri, Boring Road",
+    city: "Patna",
+    state: "Bihar",
+    pin: "800013",
+  },
   hours: "Mon – Sat, 10:00 AM – 7:00 PM",
   year: 2026,
   linkedin: "https://www.linkedin.com/in/admisphere-educational-advisory-58b205456",
   instagram: "https://www.instagram.com/admisphere.careers/",
   instagramHandle: "@admisphere.careers",
+  facebook: "https://www.facebook.com/share/1GLuAQ26Pi/",
 } as const;
 
 export const whatsappLink = (text = "Hi Admisphere, I'd like guidance on admissions.") =>
@@ -57,3 +65,7 @@ export const footerLinks = {
     { label: "Disclaimer", href: "/disclaimer" },
   ],
 } as const;
+
+export const fullAddress = `${site.address.line1}, ${site.address.line2}, ${site.address.city}, ${site.address.state} ${site.address.pin}`;
+export const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`;
+export const mapsEmbed = `https://www.google.com/maps?q=${encodeURIComponent(fullAddress)}&output=embed`;

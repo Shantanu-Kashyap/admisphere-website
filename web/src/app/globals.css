@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+/*
+ * Admisphere design tokens — pulled from the logo:
+ * deep navy (wordmark), teal (wings) and gold (shield + swoosh).
+ */
+@theme {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-jakarta), ui-sans-serif, sans-serif;
+
+  --color-navy-50: #eef3fb;
+  --color-navy-100: #d8e3f5;
+  --color-navy-200: #b3c7ea;
+  --color-navy-300: #84a3da;
+  --color-navy-400: #5479c4;
+  --color-navy-500: #335aab;
+  --color-navy-600: #23458f;
+  --color-navy-700: #1b3774;
+  --color-navy-800: #142a5b;
+  --color-navy-900: #0d1e44;
+  --color-navy-950: #07122b;
+
+  --color-sea-50: #ecfbfa;
+  --color-sea-100: #cff4f2;
+  --color-sea-200: #a2e8e5;
+  --color-sea-300: #69d5d3;
+  --color-sea-400: #33b9b9;
+  --color-sea-500: #179c9e;
+  --color-sea-600: #127d81;
+  --color-sea-700: #136468;
+  --color-sea-800: #145155;
+  --color-sea-900: #144448;
+
+  --color-gold-50: #fffaeb;
+  --color-gold-100: #fef0c7;
+  --color-gold-200: #fde08a;
+  --color-gold-300: #fcc94d;
+  --color-gold-400: #f8b525;
+  --color-gold-500: #e8950b;
+  --color-gold-600: #c87006;
+  --color-gold-700: #a14e09;
+
+  --color-ink: #0b1630;
+  --color-muted: #5b6b86;
+  --color-line: #e3e9f3;
+  --color-canvas: #f6f8fc;
+
+  --shadow-card: 0 1px 2px rgb(13 30 68 / 0.04), 0 8px 24px -12px rgb(13 30 68 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(13 30 68 / 0.05), 0 24px 48px -16px rgb(13 30 68 / 0.28);
+  --shadow-gold: 0 10px 30px -10px rgb(232 149 11 / 0.55);
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-14px);
+    }
+  }
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: #ffffff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: var(--color-gold-200);
+    color: var(--color-navy-950);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-sea-500);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px) {
+    .container-x {
+      padding-inline: 1.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container-x {
+      padding-inline: 2rem;
+    }
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(100deg, var(--color-gold-300), var(--color-gold-400) 45%, var(--color-gold-500));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-brand {
+    background: linear-gradient(100deg, var(--color-navy-600), var(--color-sea-500));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .bg-hero {
+    background:
+      radial-gradient(60rem 30rem at 85% -10%, rgb(23 156 158 / 0.35), transparent 60%),
+      radial-gradient(40rem 26rem at 0% 110%, rgb(248 181 37 / 0.16), transparent 60%),
+      linear-gradient(160deg, var(--color-navy-950), var(--color-navy-800) 55%, var(--color-navy-700));
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+  .bg-dots {
+    background-image: radial-gradient(rgb(13 30 68 / 0.08) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+
+  /* Form controls share one look across every form on the site. */
+  .field {
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-line);
+    background: #fff;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.925rem;
+    color: var(--color-ink);
+    transition:
+      border-color 0.15s,
+      box-shadow 0.15s;
+  }
+  .field::placeholder {
+    color: #94a3b8;
+  }
+  .field:hover {
+    border-color: var(--color-navy-200);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-sea-500);
+    box-shadow: 0 0 0 4px rgb(23 156 158 / 0.14);
+  }
+  .field[aria-invalid="true"] {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 4px rgb(239 68 68 / 0.1);
+  }
+  select.field {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235b6b86' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.8rem center;
+    padding-right: 2.4rem;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

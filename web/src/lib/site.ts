@@ -2,7 +2,8 @@
 export const site = {
   name: "Admisphere",
   legalName: "Admisphere Education Advisory",
-  tagline: "One Sphere. Endless Possibilities.",
+  tagline: "Your Ambition. Our Guidance. Your Future.",
+  slogan: "One Sphere. Endless Possibilities.",
   motto: "Explore More. Choose Better. Grow Further.",
   description:
     "Admisphere is an education advisory and university admission guidance platform helping students explore universities, discover courses and get expert, personalised guidance — plus jobs & internships in Patna.",

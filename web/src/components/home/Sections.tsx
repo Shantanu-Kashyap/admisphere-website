@@ -305,7 +305,8 @@ export function FinalCta() {
       <div className="container-x relative">
         <Reveal>
           <Image src={mark} alt="" className="mx-auto w-28 sm:w-32" />
-          <h2 className="mx-auto mt-6 max-w-3xl text-3xl leading-tight font-extrabold sm:text-5xl">
+          <p className="font-display mt-6 text-lg font-bold tracking-wide text-gold-300 sm:text-xl">{site.tagline}</p>
+          <h2 className="mx-auto mt-3 max-w-3xl text-3xl leading-tight font-extrabold sm:text-5xl">
             Don&apos;t Just Dream About Your Future. <span className="text-gradient-gold">Start Planning It.</span>
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-navy-100/85 sm:text-lg">
@@ -321,7 +322,7 @@ export function FinalCta() {
             </EnquireButton>
           </div>
           <p className="mt-10 flex items-center justify-center gap-2 text-sm font-semibold text-navy-200">
-            <ShieldCheck className="size-4 text-sea-300" /> ADMISPHERE — {site.tagline} · {site.motto}
+            <ShieldCheck className="size-4 text-sea-300" /> ADMISPHERE — {site.slogan} · {site.motto}
           </p>
         </Reveal>
       </div>

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <PageHero crumb="About Us" eyebrow="Who we are" title="Guiding Students." accent="Shaping Futures." text={site.tagline} />
+      <PageHero crumb="About Us" eyebrow="Who we are" title="Your Ambition. Our Guidance." accent="Your Future." text={`${site.slogan} Guiding students, connecting institutions, shaping futures.`} />
 
       <Section>
         <div className="grid items-center gap-12 lg:grid-cols-2">

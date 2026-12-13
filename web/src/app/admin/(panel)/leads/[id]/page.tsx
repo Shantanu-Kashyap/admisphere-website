@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { ArrowLeft, FileText, Mail, MessageCircle, Phone, Trash2 } from "lucide-react";
+import { ArrowLeft, FileText, Mail, MessageCircle, Phone } from "lucide-react";
 import { adminDb, hasSupabaseAdmin } from "@/lib/supabase/clients";
 import { deleteLead } from "@/lib/admin/actions";
 import { Card, NotConfigured, fmtDate, leadTypeLabels } from "@/components/admin/ui";
-import { NotesEditor, StatusSelect } from "@/components/admin/LeadControls";
+import { DeleteLeadButton, NotesEditor, StatusSelect } from "@/components/admin/LeadControls";
 
 export const metadata: Metadata = { title: "Lead" };
 
@@ -103,11 +103,7 @@ export default async function LeadPage({ params }: PageProps<"/admin/leads/[id]"
           <Card className="p-6">
             <h2 className="font-sans text-lg font-bold text-navy-950">Delete lead</h2>
             <p className="mt-1 text-sm text-muted">Permanently removes this submission{lead.cv_path ? " and its CV" : ""}.</p>
-            <form action={remove} className="mt-4">
-              <button type="submit" className="inline-flex h-10 items-center gap-2 rounded-full border border-rose-200 px-4 text-sm font-semibold text-rose-700 hover:bg-rose-50">
-                <Trash2 className="size-4" /> Delete
-              </button>
-            </form>
+            <DeleteLeadButton action={remove} />
           </Card>
         </div>
       </div>

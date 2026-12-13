@@ -105,6 +105,7 @@ export function JobsBoard({ jobs }: { jobs: Job[] }) {
                 </div>
                 <h3 className="mt-4 font-sans text-lg font-bold text-navy-950">{j.title}</h3>
                 <p className="mt-0.5 text-xs font-semibold tracking-wide text-sea-700 uppercase">{cat.name}</p>
+                {j.employer && <p className="mt-1 text-sm font-semibold text-navy-700">{j.employer}</p>}
                 <p className="mt-3 text-sm leading-relaxed text-muted">{j.summary}</p>
                 <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-navy-700">
                   <span className="flex items-center gap-1.5">

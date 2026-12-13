@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Loader2 } from "lucide-react";
+import { Check, Loader2, Trash2 } from "lucide-react";
 import { useState, useTransition } from "react";
 import { updateLead } from "@/lib/admin/actions";
 import { leadStatusMeta } from "./ui";
@@ -66,5 +66,20 @@ export function NotesEditor({ id, value }: { id: string; value: string }) {
         </button>
       </div>
     </div>
+  );
+}
+
+// Deleting is permanent (the CV goes too), so it always asks first.
+export function DeleteLeadButton({ action }: { action: () => Promise<void> }) {
+  const [pending, start] = useTransition();
+  return (
+    <button
+      type="button"
+      disabled={pending}
+      onClick={() => confirm("Delete this lead permanently? This cannot be undone.") && start(() => action())}
+      className="mt-4 inline-flex h-10 items-center gap-2 rounded-full border border-rose-200 px-4 text-sm font-semibold text-rose-700 hover:bg-rose-50 disabled:opacity-60"
+    >
+      {pending ? <Loader2 className="size-4 animate-spin" /> : <Trash2 className="size-4" />} Delete
+    </button>
   );
 }

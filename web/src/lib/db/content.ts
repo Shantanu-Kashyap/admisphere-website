@@ -51,7 +51,6 @@ const toUniversity = (r: UniRow): University => ({
 
 export async function getUniversities(): Promise<University[]> {
   "use cache";
-  cacheLife("hours");
   cacheTag(tags.universities);
   if (!hasSupabase) return seedUniversities;
   const { data, error } = await publicDb()
@@ -61,8 +60,10 @@ export async function getUniversities(): Promise<University[]> {
     .order("name");
   if (error) {
     console.error("[db] universities", error.message);
+    cacheLife("minutes"); // retry soon instead of pinning the fallback for hours
     return seedUniversities;
   }
+  cacheLife("hours");
   return (data as UniRow[]).map(toUniversity);
 }
 
@@ -73,7 +74,6 @@ export async function getUniversity(slug: string) {
 
 export async function getJobs(): Promise<Job[]> {
   "use cache";
-  cacheLife("hours");
   cacheTag(tags.jobs);
   if (!hasSupabase) return seedJobs;
   const { data, error } = await publicDb()
@@ -83,8 +83,10 @@ export async function getJobs(): Promise<Job[]> {
     .order("created_at", { ascending: false });
   if (error) {
     console.error("[db] jobs", error.message);
+    cacheLife("minutes"); // retry soon instead of pinning the fallback for hours
     return seedJobs;
   }
+  cacheLife("hours");
   return data.map((r) => ({
     id: r.slug,
     title: r.title,
@@ -101,7 +103,6 @@ export async function getJobs(): Promise<Job[]> {
 
 export async function getExams(): Promise<Exam[]> {
   "use cache";
-  cacheLife("hours");
   cacheTag(tags.exams);
   if (!hasSupabase) return seedExams;
   const { data, error } = await publicDb()
@@ -111,8 +112,10 @@ export async function getExams(): Promise<Exam[]> {
     .order("name");
   if (error) {
     console.error("[db] exams", error.message);
+    cacheLife("minutes"); // retry soon instead of pinning the fallback for hours
     return seedExams;
   }
+  cacheLife("hours");
   return data.map((r) => ({
     slug: r.slug,
     name: r.name,

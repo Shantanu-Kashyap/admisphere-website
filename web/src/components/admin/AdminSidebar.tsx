@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Briefcase, Building2, ExternalLink, FileText, Inbox, LayoutDashboard, LogOut } from "lucide-react";
+import { Briefcase, Building2, ExternalLink, FileText, Inbox, KeyRound, LayoutDashboard, LogOut } from "lucide-react";
 import { signOut } from "@/lib/admin/actions";
 import { cn } from "@/lib/utils";
 import mark from "@public/brand/admisphere-mark.png";
@@ -14,6 +14,7 @@ const links = [
   { href: "/admin/universities", label: "Universities", icon: Building2 },
   { href: "/admin/jobs", label: "Jobs", icon: Briefcase },
   { href: "/admin/exams", label: "Exams", icon: FileText },
+  { href: "/admin/account", label: "Change password", icon: KeyRound },
 ];
 
 export function AdminSidebar({ email }: { email: string }) {

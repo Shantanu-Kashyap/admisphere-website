@@ -75,26 +75,43 @@ function html(lead: Lead) {
 </div>`;
 }
 
-/** Emails the lead to the team. Returns false when email isn't configured yet. */
-export async function emailLead(lead: Lead): Promise<boolean> {
+type Email = {
+  to: string[];
+  subject: string;
+  html: string;
+  replyTo?: string;
+  attachments?: { filename: string; content: string }[];
+};
+
+/** Sends one email through Resend. Returns false when email isn't configured yet. */
+export async function sendEmail(email: Email): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
-  if (!key) {
-    console.info(`[leads] RESEND_API_KEY not set — ${lead.type} lead logged only:`, lead.data);
-    return false;
-  }
-  const replyTo = typeof lead.data.email === "string" && lead.data.email ? lead.data.email : undefined;
+  if (!key) return false;
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       from: process.env.EMAIL_FROM ?? "Admisphere Website <onboarding@resend.dev>",
-      to: (process.env.LEADS_TO_EMAIL ?? site.email).split(",").map((s) => s.trim()),
-      reply_to: replyTo,
-      subject: subjectFor(lead),
-      html: html(lead),
-      attachments: lead.cv ? [{ filename: lead.cv.filename, content: lead.cv.content.toString("base64") }] : undefined,
+      to: email.to,
+      reply_to: email.replyTo,
+      subject: email.subject,
+      html: email.html,
+      attachments: email.attachments,
     }),
   });
   if (!res.ok) throw new Error(`Resend ${res.status}: ${await res.text()}`);
   return true;
+}
+
+/** Emails the lead to the team. Returns false when email isn't configured yet. */
+export async function emailLead(lead: Lead): Promise<boolean> {
+  const sent = await sendEmail({
+    to: (process.env.LEADS_TO_EMAIL ?? site.email).split(",").map((s) => s.trim()),
+    replyTo: typeof lead.data.email === "string" && lead.data.email ? lead.data.email : undefined,
+    subject: subjectFor(lead),
+    html: html(lead),
+    attachments: lead.cv ? [{ filename: lead.cv.filename, content: lead.cv.content.toString("base64") }] : undefined,
+  });
+  if (!sent) console.info(`[leads] RESEND_API_KEY not set — ${lead.type} lead logged only:`, lead.data);
+  return sent;
 }

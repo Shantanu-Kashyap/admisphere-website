@@ -12,14 +12,21 @@ export type FormState = { error?: string; ok?: boolean } | undefined;
 // ───────────────────────── auth ─────────────────────────
 
 export async function signIn(_: FormState, form: FormData): Promise<FormState> {
-  const email = String(form.get("email") ?? "").trim();
+  const email = String(form.get("email") ?? "").trim().toLowerCase();
   const password = String(form.get("password") ?? "");
   if (!email || !password) return { error: "Enter your email and password." };
-  if (!isAdminEmail(email)) return { error: "This account doesn't have admin access." };
+  // Show the address that was actually submitted: browser autofill on another device is the usual culprit.
+  if (!isAdminEmail(email)) return { error: `"${email}" is not on the admin list. Check the email for typos or a different saved (autofilled) address.` };
 
   const supabase = await authClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error) return { error: "Invalid email or password." };
+  if (error) {
+    console.warn("[admin] sign-in failed", error.code ?? error.status, error.message);
+    if (error.code === "invalid_credentials") return { error: "Wrong password for this email. Passwords are case-sensitive — or use “Forgot password?”." };
+    if (error.status === 429 || error.code === "over_request_rate_limit") return { error: "Too many sign-in attempts. Wait 5 minutes and try again." };
+    if (error.code === "email_not_confirmed") return { error: "This admin email isn't confirmed in Supabase yet." };
+    return { error: "Couldn't sign in right now. Check your internet connection and try again." };
+  }
   redirect("/admin");
 }
 

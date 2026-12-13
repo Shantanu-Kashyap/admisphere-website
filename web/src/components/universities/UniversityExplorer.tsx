@@ -3,7 +3,7 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { RotateCcw, Search, SearchX, SlidersHorizontal, X } from "lucide-react";
 import { useDeferredValue, useMemo, useState } from "react";
-import { universities, uniStates, uniTypes } from "@/lib/data/universities";
+import type { University } from "@/lib/data/universities";
 import { courseBySlug } from "@/lib/data/courses";
 import { streamById, streams } from "@/lib/data/streams";
 import { cn } from "@/lib/utils";
@@ -15,7 +15,7 @@ const PAGE = 12;
 const keys = ["q", "stream", "state", "type", "course"] as const;
 type Filters = Record<(typeof keys)[number], string>;
 
-export function UniversityExplorer() {
+export function UniversityExplorer({ universities }: { universities: University[] }) {
   const params = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -37,6 +37,8 @@ export function UniversityExplorer() {
   const resetAll = () => update({ q: "", stream: "", state: "", type: "", course: "" });
 
   const course = filters.course ? courseBySlug(filters.course) : undefined;
+  const uniStates = useMemo(() => [...new Set(universities.map((u) => u.state))].sort(), [universities]);
+  const uniTypes = useMemo(() => [...new Set(universities.map((u) => u.type))].sort(), [universities]);
 
   const results = useMemo(() => {
     const term = q.trim().toLowerCase();
@@ -48,7 +50,7 @@ export function UniversityExplorer() {
       if (!term) return true;
       return [u.name, u.shortName, u.city, u.state, ...u.programs, ...u.exams].some((v) => v.toLowerCase().includes(term));
     });
-  }, [q, filters.stream, filters.state, filters.type, course]);
+  }, [universities, q, filters.stream, filters.state, filters.type, course]);
 
   const active = keys.filter((k) => k !== "q" && filters[k]);
   const chipLabel = (k: (typeof keys)[number]) =>

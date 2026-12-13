@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CheckCircle2, FileUp, Handshake, Rocket, Sparkles } from "lucide-react";
 import { employers } from "@/lib/data/jobs";
+import { getJobs } from "@/lib/db/content";
 import { site } from "@/lib/site";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section, SectionHeading } from "@/components/ui/Section";
@@ -13,7 +14,8 @@ export const metadata: Metadata = {
     "Explore jobs and internships in Patna across HR, sales, digital marketing, design, IT, customer support, accounts and operations. Freshers and students welcome — share your CV with Admisphere.",
 };
 
-export default function CareersPage() {
+export default async function CareersPage() {
+  const jobs = await getJobs();
   return (
     <>
       <PageHero
@@ -51,7 +53,7 @@ export default function CareersPage() {
 
       <Section id="openings" className="bg-canvas">
         <SectionHeading eyebrow="Current openings" title="Explore" accent="Opportunities" text="Filter by category or type and apply in under two minutes." />
-        <JobsBoard />
+        <JobsBoard jobs={jobs} />
         <p className="mt-8 rounded-2xl border border-gold-200 bg-gold-50 px-5 py-4 text-sm text-gold-700">
           Employer listings and openings may change. Selection is subject to the employer&apos;s process. No job or placement guarantee.
         </p>
@@ -79,7 +81,7 @@ export default function CareersPage() {
           <div className="rounded-3xl border border-line bg-white p-6 shadow-lift sm:p-8">
             <h2 className="text-2xl font-extrabold text-navy-950">Register your interest</h2>
             <p className="mt-1 mb-6 text-sm text-muted">Takes about 2 minutes. Your CV goes straight to our team.</p>
-            <CareerForm />
+            <CareerForm jobTitles={jobs.map((j) => j.title)} />
           </div>
         </div>
       </Section>

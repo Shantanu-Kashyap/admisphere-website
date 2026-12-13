@@ -4,17 +4,27 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { FileText, UploadCloud, X } from "lucide-react";
 import { useRef, useState, type DragEvent } from "react";
 import { useForm } from "react-hook-form";
-import { jobCategories, jobs } from "@/lib/data/jobs";
+import { jobCategories } from "@/lib/data/jobs";
 import { qualifications } from "@/lib/data/content";
 import { CV_MAX_BYTES, careerSchema, isAllowedCv } from "@/lib/validation";
 import { cn } from "@/lib/utils";
 import { Field, FormError, FormSuccess, Honeypot, Select, SubmitButton } from "./fields";
 import { submitLead } from "./submitLead";
 
-const roleOptions = [...jobs.map((j) => j.title), ...jobCategories.map((c) => `Any role — ${c.name}`)];
 const experienceOptions = ["Fresher / Student", "Less than 1 year", "1 – 2 years", "2 – 5 years", "5+ years"];
 
-export function CareerForm({ role, kind, onDone }: { role?: string; kind?: "Job" | "Internship"; onDone?: () => void }) {
+export function CareerForm({
+  jobTitles,
+  role,
+  kind,
+  onDone,
+}: {
+  jobTitles: string[];
+  role?: string;
+  kind?: "Job" | "Internship";
+  onDone?: () => void;
+}) {
+  const roleOptions = [...jobTitles, ...jobCategories.map((c) => `Any role — ${c.name}`)];
   const inputRef = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
   const [fileError, setFileError] = useState<string | null>(null);

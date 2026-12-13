@@ -2,7 +2,7 @@
 
 import { ArrowRight } from "lucide-react";
 import { useState } from "react";
-import { featuredUniversities } from "@/lib/data/universities";
+import type { University } from "@/lib/data/universities";
 import { streamById } from "@/lib/data/streams";
 import { cn } from "@/lib/utils";
 import { ButtonLink } from "@/components/ui/Button";
@@ -11,7 +11,7 @@ import { UniversityCard } from "@/components/universities/UniversityCard";
 
 const tabs = ["all", "engineering", "management", "medical", "law", "design", "science-arts"] as const;
 
-export function FeaturedUniversities() {
+export function FeaturedUniversities({ featured: featuredUniversities }: { featured: University[] }) {
   const [tab, setTab] = useState<(typeof tabs)[number]>("all");
   const list = (tab === "all" ? featuredUniversities : featuredUniversities.filter((u) => u.streams.includes(tab))).slice(0, 8);
 

@@ -6,14 +6,14 @@ import { ArrowUpRight, Clock, FileCheck2, GraduationCap, Search, SearchX, Send }
 import { useMemo, useState } from "react";
 import { courses, levelLabels, type CourseLevel } from "@/lib/data/courses";
 import { streamById, streams, toneClasses } from "@/lib/data/streams";
-import { universities } from "@/lib/data/universities";
+import type { University } from "@/lib/data/universities";
 import { cn } from "@/lib/utils";
 import { Icon } from "@/components/ui/Icon";
 import { useEnquiry } from "@/components/forms/EnquiryProvider";
 
 const levels: ("" | CourseLevel)[] = ["", "UG", "PG", "Professional"];
 
-export function CourseExplorer() {
+export function CourseExplorer({ universities }: { universities: University[] }) {
   const params = useSearchParams();
   const openEnquiry = useEnquiry();
   const [level, setLevel] = useState<"" | CourseLevel>(() => (levels.includes(params.get("level") as CourseLevel) ? (params.get("level") as CourseLevel) : ""));

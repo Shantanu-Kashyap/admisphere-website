@@ -33,6 +33,7 @@ export type Job = {
   title: string;
   category: JobCategoryId;
   kind: "Job" | "Internship";
+  employer?: string;
   location: string;
   mode: "On-site" | "Hybrid" | "Remote";
   experience: string;

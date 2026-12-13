@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { CV_MAX_BYTES, isAllowedCv, leadSchemas, type LeadType } from "@/lib/validation";
 import { emailLead } from "@/lib/server/notify";
+import { markEmailed, saveLead } from "@/lib/server/leads";
 
 // Best-effort per-instance throttle; Cloudflare Turnstile is added in Phase 3.
 const hits = new Map<string, number[]>();
@@ -41,27 +42,33 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Please check the form and try again." }, { status: 422 });
   }
 
-  let cv: { filename: string; content: Buffer } | undefined;
+  let cv: { filename: string; content: Buffer; contentType: string } | undefined;
   if (type === "career") {
     const file = form.get("cv");
     if (!(file instanceof File) || file.size === 0) return NextResponse.json({ error: "Please attach your CV." }, { status: 422 });
     if (file.size > CV_MAX_BYTES) return NextResponse.json({ error: "CV must be 5 MB or smaller." }, { status: 422 });
     if (!isAllowedCv(file)) return NextResponse.json({ error: "CV must be a PDF or Word document." }, { status: 422 });
-    cv = { filename: file.name.replace(/[^\w.\- ]/g, "_").slice(0, 100), content: Buffer.from(await file.arrayBuffer()) };
+    cv = {
+      filename: file.name.replace(/[^\w.\-]/g, "_").slice(0, 100),
+      content: Buffer.from(await file.arrayBuffer()),
+      contentType: file.type,
+    };
   }
 
   const lead = { type, data: parsed.data as Record<string, unknown>, page: String(form.get("page") ?? ""), cv };
 
-  try {
-    const sent = await emailLead(lead);
-    // Phase 2: also persist to Supabase so no lead is lost if email fails.
-    if (!sent && process.env.NODE_ENV === "production") {
-      console.error("[leads] No delivery channel configured in production");
-      return NextResponse.json({ error: "We couldn't submit your form right now. Please call or WhatsApp us." }, { status: 503 });
-    }
-  } catch (err) {
-    console.error("[leads] delivery failed", err);
-    return NextResponse.json({ error: "We couldn't submit your form right now. Please call or WhatsApp us." }, { status: 502 });
+  // Two independent channels: the DB (source of truth for /admin) and an email alert.
+  // The submission succeeds if at least one of them worked.
+  const [saved, emailed] = await Promise.allSettled([saveLead(lead), emailLead(lead)]);
+  if (saved.status === "rejected") console.error("[leads] save failed", saved.reason);
+  if (emailed.status === "rejected") console.error("[leads] email failed", emailed.reason);
+
+  const id = saved.status === "fulfilled" ? saved.value : null;
+  const sent = emailed.status === "fulfilled" && emailed.value;
+  if (id && sent) await markEmailed(id).catch(() => {});
+
+  if (!id && !sent && (process.env.NODE_ENV === "production" || saved.status === "rejected" || emailed.status === "rejected")) {
+    return NextResponse.json({ error: "We couldn't submit your form right now. Please call or WhatsApp us." }, { status: 503 });
   }
 
   return NextResponse.json({ ok: true });

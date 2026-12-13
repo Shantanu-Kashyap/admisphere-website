@@ -1,10 +1,12 @@
 import { Compass } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
+import { Logo } from "@/components/ui/Logo";
 
 export default function NotFound() {
   return (
-    <section className="bg-hero relative flex min-h-[80dvh] items-center overflow-hidden pt-28 pb-16 text-white">
+    <section className="bg-hero relative flex min-h-dvh items-center overflow-hidden pt-28 pb-16 text-white">
       <div className="bg-grid absolute inset-0" />
+      <Logo dark className="absolute top-6 left-1/2 -translate-x-1/2" />
       <div className="container-x relative text-center">
         <Compass className="mx-auto size-14 text-gold-300" />
         <p className="font-display text-gradient-gold mt-6 text-7xl font-extrabold sm:text-8xl">404</p>

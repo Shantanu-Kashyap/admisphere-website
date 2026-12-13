@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { streams, toneClasses } from "@/lib/data/streams";
-import { universities } from "@/lib/data/universities";
+import type { University } from "@/lib/data/universities";
 import { cn } from "@/lib/utils";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionHeading } from "@/components/ui/Section";
 
-export function Categories() {
+export function Categories({ universities }: { universities: University[] }) {
   return (
     <Section className="pt-20 sm:pt-24">
       <SectionHeading

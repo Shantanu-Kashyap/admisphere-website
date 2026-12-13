@@ -2,14 +2,14 @@
 
 import { Briefcase, Clock, GraduationCap, MapPin, Search, SearchX } from "lucide-react";
 import { useMemo, useState } from "react";
-import { jobCategories, jobs, type Job } from "@/lib/data/jobs";
+import { jobCategories, type Job } from "@/lib/data/jobs";
 import { cn } from "@/lib/utils";
 import { Icon } from "@/components/ui/Icon";
 import { Modal } from "@/components/ui/Modal";
 import { Button } from "@/components/ui/Button";
 import { CareerForm } from "@/components/forms/CareerForm";
 
-export function JobsBoard() {
+export function JobsBoard({ jobs }: { jobs: Job[] }) {
   const [category, setCategory] = useState("");
   const [kind, setKind] = useState<"" | Job["kind"]>("");
   const [q, setQ] = useState("");
@@ -23,7 +23,7 @@ export function JobsBoard() {
         (!kind || j.kind === kind) &&
         (!term || [j.title, j.summary, ...j.skills].some((v) => v.toLowerCase().includes(term))),
     );
-  }, [category, kind, q]);
+  }, [jobs, category, kind, q]);
 
   return (
     <>
@@ -154,7 +154,7 @@ export function JobsBoard() {
           )
         }
       >
-        {applying && <CareerForm key={applying.id} role={applying.title} kind={applying.kind} onDone={() => setApplying(null)} />}
+        {applying && <CareerForm key={applying.id} jobTitles={jobs.map((j) => j.title)} role={applying.title} kind={applying.kind} onDone={() => setApplying(null)} />}
       </Modal>
     </>
   );

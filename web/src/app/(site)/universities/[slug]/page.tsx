@@ -17,7 +17,7 @@ import {
   PhoneCall,
   Sparkles,
 } from "lucide-react";
-import { universities, universityBySlug } from "@/lib/data/universities";
+import { getUniversities, getUniversity } from "@/lib/db/content";
 import { streamById } from "@/lib/data/streams";
 import { site } from "@/lib/site";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
@@ -25,13 +25,13 @@ import { EnquireButton } from "@/components/universities/EnquireButton";
 import { UniversityCard } from "@/components/universities/UniversityCard";
 import { UniversityMonogram } from "@/components/universities/UniversityMonogram";
 
-export function generateStaticParams() {
-  return universities.map((u) => ({ slug: u.slug }));
+export async function generateStaticParams() {
+  return (await getUniversities()).map((u) => ({ slug: u.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/universities/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const uni = universityBySlug(slug);
+  const uni = await getUniversity(slug);
   if (!uni) return {};
   return {
     title: `${uni.name} — Courses, Admission & Fees`,
@@ -69,11 +69,11 @@ function DetailSkeleton() {
 
 async function UniversityDetail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const uni = universityBySlug(slug);
+  const uni = await getUniversity(slug);
   if (!uni) notFound();
 
   const uniRef = { name: uni.name, shortName: uni.shortName, city: uni.city, state: uni.state };
-  const similar = universities
+  const similar = (await getUniversities())
     .filter((u) => u.slug !== uni.slug && u.streams.some((s) => uni.streams.includes(s)))
     .sort((a, b) => Number(b.streams[0] === uni.streams[0]) - Number(a.streams[0] === uni.streams[0]))
     .slice(0, 3);

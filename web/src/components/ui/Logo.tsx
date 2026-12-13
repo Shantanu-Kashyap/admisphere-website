@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import mark from "../../../public/brand/admisphere-mark.png";
+import mark from "@public/brand/admisphere-mark.png";
 
 export function Logo({ dark, className }: { dark?: boolean; className?: string }) {
   return (

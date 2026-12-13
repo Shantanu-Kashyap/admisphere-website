@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageHero } from "@/components/ui/PageHero";
 import { CourseExplorer } from "@/components/courses/CourseExplorer";
+import { getUniversities } from "@/lib/db/content";
 
 export const metadata: Metadata = {
   title: "Explore Courses",
@@ -9,7 +10,8 @@ export const metadata: Metadata = {
     "Undergraduate, postgraduate and professional programmes — BBA, BCA, B.Tech, MBA, MCA, Law, Design, Pharmacy, Nursing, PhD and more. Eligibility, entrance exams and career paths explained.",
 };
 
-export default function CoursesPage() {
+export default async function CoursesPage() {
+  const universities = await getUniversities();
   return (
     <>
       <PageHero
@@ -22,7 +24,7 @@ export default function CoursesPage() {
       <section className="bg-canvas py-12 sm:py-16">
         <div className="container-x">
           <Suspense fallback={<div className="h-[40rem] animate-pulse rounded-3xl bg-white" />}>
-            <CourseExplorer />
+            <CourseExplorer universities={universities} />
           </Suspense>
         </div>
       </section>

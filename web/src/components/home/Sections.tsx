@@ -11,7 +11,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { EnquireButton } from "@/components/universities/EnquireButton";
 import { FaqList } from "./FaqList";
-import mark from "../../../public/brand/admisphere-mark.png";
+import mark from "@public/brand/admisphere-mark.png";
 
 export function ChoiceBanner() {
   return (

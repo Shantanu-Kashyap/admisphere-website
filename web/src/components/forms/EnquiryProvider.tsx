@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
 import { Modal } from "@/components/ui/Modal";
 import { UniversityMonogram } from "@/components/universities/UniversityMonogram";
-import mark from "../../../public/brand/admisphere-mark.png";
+import mark from "@public/brand/admisphere-mark.png";
 import { EnquiryForm } from "./EnquiryForm";
 
 type Target = { university?: { name: string; shortName: string; city: string; state: string }; course?: string };

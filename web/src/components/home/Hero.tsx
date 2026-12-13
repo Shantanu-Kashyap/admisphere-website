@@ -5,26 +5,28 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, BookOpen, Building2, Compass, MapPin, Search, Sparkles, Star } from "lucide-react";
 import { useEffect, useState } from "react";
-import { featuredUniversities } from "@/lib/data/universities";
+import type { University } from "@/lib/data/universities";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { useEnquiry } from "@/components/forms/EnquiryProvider";
 import { UniversityMonogram } from "@/components/universities/UniversityMonogram";
 
 const popular = ["B.Tech", "MBA", "BBA", "MBBS", "Law", "Design"];
 
-export function Hero() {
+export function Hero({ featured: featuredUniversities }: { featured: University[] }) {
   const router = useRouter();
   const openEnquiry = useEnquiry();
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState(0);
 
+  const total = featuredUniversities.length;
   useEffect(() => {
-    const id = setInterval(() => setIndex((i) => (i + 1) % featuredUniversities.length), 3200);
+    if (total < 2) return;
+    const id = setInterval(() => setIndex((i) => (i + 1) % total), 3200);
     return () => clearInterval(id);
-  }, []);
+  }, [total]);
 
   const search = (term: string) => router.push(term.trim() ? `/universities?q=${encodeURIComponent(term.trim())}` : "/universities");
-  const cards = [0, 1, 2].map((o) => featuredUniversities[(index + o) % featuredUniversities.length]);
+  const cards = total ? [...new Set([0, 1, 2].map((o) => (index + o) % total))].map((i) => featuredUniversities[i]) : [];
 
   return (
     <section className="bg-hero relative overflow-hidden pt-32 pb-28 text-white sm:pt-40 lg:pb-36">

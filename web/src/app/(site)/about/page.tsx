@@ -7,7 +7,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { FinalCta, HowItWorks, WhyUs } from "@/components/home/Sections";
-import logo from "../../../public/brand/admisphere-logo.png";
+import logo from "@public/brand/admisphere-logo.png";
 
 export const metadata: Metadata = {
   title: "About Us",

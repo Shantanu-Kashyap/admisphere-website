@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageHero } from "@/components/ui/PageHero";
 import { UniversityExplorer } from "@/components/universities/UniversityExplorer";
-import { universities } from "@/lib/data/universities";
+import { getUniversities } from "@/lib/db/content";
 import { universityInfoPoints } from "@/lib/data/content";
 
 export const metadata: Metadata = {
@@ -11,7 +11,8 @@ export const metadata: Metadata = {
     "Explore universities and colleges across India by stream, state and course. Compare programmes, entrance exams and indicative fees, and get free admission guidance from Admisphere.",
 };
 
-export default function UniversitiesPage() {
+export default async function UniversitiesPage() {
+  const universities = await getUniversities();
   return (
     <>
       <PageHero
@@ -33,7 +34,7 @@ export default function UniversitiesPage() {
       <section className="bg-canvas py-12 sm:py-16">
         <div className="container-x">
           <Suspense fallback={<ExplorerSkeleton />}>
-            <UniversityExplorer />
+            <UniversityExplorer universities={universities} />
           </Suspense>
           <p className="mt-12 text-center text-xs text-muted">
             {universities.length}+ institutions listed. Fees shown are approximate and indicative only — always confirm the latest fee structure,

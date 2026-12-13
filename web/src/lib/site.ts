@@ -22,6 +22,7 @@ export const whatsappLink = (text = "Hi Admisphere, I'd like guidance on admissi
 export const nav = [
   { label: "Universities", href: "/universities" },
   { label: "Courses", href: "/courses" },
+  { label: "Exams", href: "/exams" },
   { label: "Jobs & Internships", href: "/careers" },
   { label: "Services", href: "/services" },
   { label: "About", href: "/about" },
@@ -34,6 +35,7 @@ export const footerLinks = {
     { label: "About Us", href: "/about" },
     { label: "Explore Universities", href: "/universities" },
     { label: "Explore Courses", href: "/courses" },
+    { label: "Entrance Exams", href: "/exams" },
     { label: "Our Services", href: "/services" },
     { label: "Jobs & Internships", href: "/careers" },
     { label: "Partner With Us", href: "/partner" },

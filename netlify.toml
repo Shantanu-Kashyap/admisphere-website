@@ -7,3 +7,7 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # These values are public by design (shipped to the browser or shown on the
+  # site), so secret scanning must not block builds for them. Real secrets —
+  # SUPABASE_SECRET_KEY, RESEND_API_KEY, TURNSTILE_SECRET_KEY — stay scanned.
+  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SITE_URL,NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,NEXT_PUBLIC_TURNSTILE_SITE_KEY,ADMIN_EMAILS,EMAIL_FROM,LEADS_TO_EMAIL"

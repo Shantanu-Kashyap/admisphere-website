@@ -15,4 +15,9 @@ jobs:
     if: ${{ vars.SITE_URL != '' }}
     steps:
       - name: Ping health endpoint
-        run: curl --fail --silent --show-error --max-time 30 "${{ vars.SITE_URL }}/api/health"
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          url="${SITE_URL%/}"
+          case "$url" in http*) ;; *) url="https://$url" ;; esac
+          curl --fail --location --silent --show-error --max-time 30 "$url/api/health"

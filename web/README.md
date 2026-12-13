@@ -22,7 +22,7 @@ Without Supabase keys the site serves the bundled seed data from `src/lib/data/`
 
 ## Database setup (one time)
 
-1. Supabase → SQL Editor → run `supabase/migrations/0001_init.sql`
+1. Supabase → SQL Editor → run `supabase/migrations/0001_init.sql`, then `0002_grants.sql`
 2. Then run `supabase/seed.sql` (regenerate with `npx tsx scripts/generate-seed.ts`)
 3. Authentication → Users → **Add user** for each admin (and list them in `ADMIN_EMAILS`)
 4. Authentication → Sign In / Providers → turn **off** "Allow new users to sign up"

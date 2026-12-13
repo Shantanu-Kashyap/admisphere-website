@@ -3,6 +3,7 @@ import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { footerLinks, site, whatsappLink } from "@/lib/site";
 import { streams } from "@/lib/data/streams";
 import { Logo } from "@/components/ui/Logo";
+import { LinkedInIcon } from "@/components/ui/LinkedInIcon";
 
 export function Footer() {
   return (
@@ -50,6 +51,15 @@ export function Footer() {
               className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-bold text-white transition hover:brightness-110"
             >
               <MessageCircle className="size-4" /> Chat on WhatsApp
+            </a>
+            <a
+              href={site.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Admisphere on LinkedIn"
+              className="mt-6 ml-2 inline-flex items-center gap-2 rounded-full bg-[#0A66C2] px-5 py-2.5 text-sm font-bold text-white transition hover:brightness-110"
+            >
+              <LinkedInIcon className="size-4" /> LinkedIn
             </a>
           </div>
 

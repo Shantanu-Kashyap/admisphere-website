@@ -14,6 +14,7 @@ export const site = {
   city: "Patna, Bihar",
   hours: "Mon – Sat, 10:00 AM – 7:00 PM",
   year: 2026,
+  linkedin: "https://www.linkedin.com/in/admisphere-educational-advisory-58b205456",
 } as const;
 
 export const whatsappLink = (text = "Hi Admisphere, I'd like guidance on admissions.") =>

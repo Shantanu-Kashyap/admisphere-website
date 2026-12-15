@@ -21,7 +21,7 @@ const sql = [
     "universities",
     ["slug", "name", "short_name", "city", "state", "type", "established", "streams", "programs", "exams", "fee_amount", "fee_basis", "highlights", "about", "featured", "sort_order"],
     universities.map((u, i) => [
-      str(u.slug), str(u.name), str(u.shortName), str(u.city), str(u.state), str(u.type), str(u.established),
+      str(u.slug), str(u.name), str(u.shortName), str(u.city), str(u.state), str(u.type), str(u.established ?? null),
       arr(u.streams), arr(u.programs), arr(u.exams), str(u.fees?.amount), str(u.fees?.basis), arr(u.highlights), str(u.about),
       str(!!u.featured), str(i + 1),
     ]),

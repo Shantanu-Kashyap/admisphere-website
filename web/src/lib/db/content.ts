@@ -5,6 +5,7 @@ import { universities as seedUniversities, type University, type UniType } from 
 import { jobs as seedJobs, type Job } from "@/lib/data/jobs";
 import { exams as seedExams, type Exam } from "@/lib/data/exams";
 import type { StreamId } from "@/lib/data/streams";
+import { logoFor } from "@/lib/data/logos";
 
 /*
  * Public content, cached and tagged. Admin edits call updateTag(...) so the
@@ -30,7 +31,12 @@ type UniRow = {
   highlights: string[];
   about: string;
   featured: boolean;
+  logo_url?: string | null;
 };
+
+const uniColumns =
+  "slug,name,short_name,city,state,type,established,streams,programs,exams,fee_amount,fee_basis,highlights,about,featured";
+const seedWithLogos = () => seedUniversities.map((u) => ({ ...u, logo: logoFor(u.slug) }));
 
 const toUniversity = (r: UniRow): University => ({
   slug: r.slug,
@@ -39,7 +45,7 @@ const toUniversity = (r: UniRow): University => ({
   city: r.city,
   state: r.state,
   type: r.type as UniType,
-  established: r.established ?? 0,
+  established: r.established ?? undefined,
   streams: r.streams as StreamId[],
   programs: r.programs,
   exams: r.exams,
@@ -47,24 +53,24 @@ const toUniversity = (r: UniRow): University => ({
   highlights: r.highlights,
   about: r.about,
   featured: r.featured,
+  logo: logoFor(r.slug, r.logo_url),
 });
 
 export async function getUniversities(): Promise<University[]> {
   "use cache";
   cacheTag(tags.universities);
-  if (!hasSupabase) return seedUniversities;
-  const { data, error } = await publicDb()
-    .from("universities")
-    .select("slug,name,short_name,city,state,type,established,streams,programs,exams,fee_amount,fee_basis,highlights,about,featured")
-    .order("sort_order")
-    .order("name");
+  if (!hasSupabase) return seedWithLogos();
+  const load = (columns: string) => publicDb().from("universities").select(columns).order("sort_order").order("name");
+  let { data, error } = await load(`${uniColumns},logo_url`);
+  // 42703 = column missing: migration 0003 hasn't been run on this database yet.
+  if (error?.code === "42703") ({ data, error } = await load(uniColumns));
   if (error) {
     console.error("[db] universities", error.message);
     cacheLife("minutes"); // retry soon instead of pinning the fallback for hours
-    return seedUniversities;
+    return seedWithLogos();
   }
   cacheLife("hours");
-  return (data as UniRow[]).map(toUniversity);
+  return (data as unknown as UniRow[]).map(toUniversity);
 }
 
 export async function getUniversity(slug: string) {

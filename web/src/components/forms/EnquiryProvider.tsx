@@ -4,11 +4,11 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
 import { Modal } from "@/components/ui/Modal";
-import { UniversityMonogram } from "@/components/universities/UniversityMonogram";
+import { UniversityLogo } from "@/components/universities/UniversityLogo";
 import mark from "@public/brand/admisphere-mark.png";
 import { EnquiryForm } from "./EnquiryForm";
 
-type Target = { university?: { name: string; shortName: string; city: string; state: string }; course?: string };
+type Target = { university?: { name: string; shortName: string; city: string; state: string; logo?: string }; course?: string };
 
 const EnquiryContext = createContext<(target?: Target) => void>(() => {});
 
@@ -36,7 +36,7 @@ export function EnquiryProvider({ children }: { children: ReactNode }) {
         header={
           <div className="flex items-center gap-4">
             {uni ? (
-              <UniversityMonogram name={uni.shortName} className="size-14 shrink-0 text-lg" />
+              <UniversityLogo name={uni.shortName} logo={uni.logo} className="size-14 shrink-0 text-lg" logoClassName="h-14 w-24 shrink-0" />
             ) : (
               <div className="grid size-14 shrink-0 place-items-center rounded-2xl bg-white p-1.5">
                 <Image src={mark} alt="" className="h-auto w-full" />

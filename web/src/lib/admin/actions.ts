@@ -91,6 +91,36 @@ async function remove(table: "universities" | "jobs" | "exams", id: string) {
   redirect(`/admin/${table}`);
 }
 
+// Logo uploads. SVG is refused because it can carry scripts; the type is read from the file's bytes.
+const LOGO_MAX_BYTES = 2 * 1024 * 1024;
+
+function imageType(b: Buffer) {
+  if (b.subarray(0, 4).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47]))) return { ext: "png", mime: "image/png" };
+  if (b.subarray(0, 3).equals(Buffer.from([0xff, 0xd8, 0xff]))) return { ext: "jpg", mime: "image/jpeg" };
+  if (b.toString("latin1", 0, 4) === "RIFF" && b.toString("latin1", 8, 12) === "WEBP") return { ext: "webp", mime: "image/webp" };
+  return null;
+}
+
+async function uploadLogo(file: File, slug: string): Promise<{ url: string; path: string } | { error: string }> {
+  if (file.size > LOGO_MAX_BYTES) return { error: "Logo must be 2 MB or smaller." };
+  const bytes = Buffer.from(await file.arrayBuffer());
+  const type = imageType(bytes);
+  if (!type) return { error: "Logo must be a PNG, JPG or WebP image." };
+  const bucket = adminDb().storage.from("logos");
+  const path = `${slug}-${Date.now()}.${type.ext}`;
+  const { error } = await bucket.upload(path, bytes, { contentType: type.mime, cacheControl: "31536000" });
+  if (error) {
+    console.error("[admin] logo upload failed", error.message);
+    return { error: "Couldn't upload the logo. Make sure migration 0003_logos.sql has been run in Supabase." };
+  }
+  return { url: bucket.getPublicUrl(path).data.publicUrl, path };
+}
+
+async function removeStoredLogo(url?: string | null) {
+  const path = url?.split("/storage/v1/object/public/logos/")[1];
+  if (path) await adminDb().storage.from("logos").remove([decodeURIComponent(path)]);
+}
+
 // ───────────────────────── universities ─────────────────────────
 
 export async function saveUniversity(_: FormState, form: FormData): Promise<FormState> {
@@ -104,8 +134,24 @@ export async function saveUniversity(_: FormState, form: FormData): Promise<Form
   const streams = form.getAll("streams").map(String);
   if (!streams.length) return { error: "Pick at least one stream." };
 
+  const slug = slugify(text(form.get("slug")) ?? shortName);
+  const file = form.get("logo");
+  const hasUpload = file instanceof File && file.size > 0;
+  // Only touch logo_url when the admin changed it, so saving other fields never depends on it.
+  let logo: { logo_url?: string } = form.get("remove_logo") === "on" ? { logo_url: "" } : {};
+  let uploadedPath: string | undefined;
+  if (hasUpload) {
+    const result = await uploadLogo(file, slug);
+    if ("error" in result) return result;
+    logo = { logo_url: result.url };
+    uploadedPath = result.path;
+  }
+  let previous: string | null | undefined;
+  if (id && "logo_url" in logo) previous = (await adminDb().from("universities").select("logo_url").eq("id", id).maybeSingle()).data?.logo_url;
+
   const err = await save("universities", id, {
-    slug: slugify(text(form.get("slug")) ?? shortName),
+    ...logo,
+    slug,
     name,
     short_name: shortName,
     city,
@@ -123,7 +169,11 @@ export async function saveUniversity(_: FormState, form: FormData): Promise<Form
     published: form.get("published") === "on",
     sort_order: Number(form.get("sort_order")) || 100,
   });
-  if (err) return { error: err };
+  if (err) {
+    if (uploadedPath) await adminDb().storage.from("logos").remove([uploadedPath]);
+    return { error: err };
+  }
+  if ("logo_url" in logo) await removeStoredLogo(previous);
   redirect("/admin/universities");
 }
 

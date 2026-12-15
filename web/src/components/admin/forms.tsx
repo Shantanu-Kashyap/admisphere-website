@@ -7,7 +7,9 @@ import { streams } from "@/lib/data/streams";
 import { jobCategories } from "@/lib/data/jobs";
 import { statusMeta } from "@/lib/data/exams";
 import { indianStates } from "@/lib/data/content";
+import { logoFor } from "@/lib/data/logos";
 import { cn } from "@/lib/utils";
+import { LogoField } from "./LogoField";
 
 // ───────────────────────── shared bits ─────────────────────────
 
@@ -90,6 +92,7 @@ export type UniversityRow = {
   featured: boolean;
   published: boolean;
   sort_order: number;
+  logo_url?: string | null;
 };
 
 const uniTypes = ["Private", "Deemed", "Central", "State", "Government Institute", "Autonomous Institute"];
@@ -104,6 +107,7 @@ export function UniversityForm({ row, onDelete }: { row?: UniversityRow; onDelet
       <F label="Short name *" hint="Shown on cards and the crest, e.g. 'Amity Noida'">
         <input name="short_name" required defaultValue={row?.short_name} className="field" />
       </F>
+      <LogoField current={row && logoFor(row.slug, row.logo_url)} />
       <F label="URL slug" hint="Leave empty to generate from the short name">
         <input name="slug" defaultValue={row?.slug} className="field" placeholder="amity-university-noida" />
       </F>

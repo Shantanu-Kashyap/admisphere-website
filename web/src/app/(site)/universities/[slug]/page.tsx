@@ -23,7 +23,7 @@ import { site } from "@/lib/site";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { EnquireButton } from "@/components/universities/EnquireButton";
 import { UniversityCard } from "@/components/universities/UniversityCard";
-import { UniversityMonogram } from "@/components/universities/UniversityMonogram";
+import { UniversityLogo } from "@/components/universities/UniversityLogo";
 
 export async function generateStaticParams() {
   return (await getUniversities()).map((u) => ({ slug: u.slug }));
@@ -72,7 +72,7 @@ async function UniversityDetail({ params }: { params: Promise<{ slug: string }> 
   const uni = await getUniversity(slug);
   if (!uni) notFound();
 
-  const uniRef = { name: uni.name, shortName: uni.shortName, city: uni.city, state: uni.state };
+  const uniRef = { name: uni.name, shortName: uni.shortName, city: uni.city, state: uni.state, logo: uni.logo };
   const similar = (await getUniversities())
     .filter((u) => u.slug !== uni.slug && u.streams.some((s) => uni.streams.includes(s)))
     .sort((a, b) => Number(b.streams[0] === uni.streams[0]) - Number(a.streams[0] === uni.streams[0]))
@@ -81,7 +81,7 @@ async function UniversityDetail({ params }: { params: Promise<{ slug: string }> 
   const facts = [
     { icon: MapPin, label: "Location", value: `${uni.city}, ${uni.state}` },
     { icon: Building2, label: "Institution Type", value: uni.type },
-    { icon: CalendarDays, label: "Established", value: String(uni.established) },
+    { icon: CalendarDays, label: "Established", value: uni.established ? String(uni.established) : "Ask our counsellor" },
     { icon: IndianRupee, label: "Approx. Fees", value: uni.fees ? `${uni.fees.amount} ${uni.fees.basis}` : "Ask our counsellor" },
   ];
 
@@ -111,7 +111,7 @@ async function UniversityDetail({ params }: { params: Promise<{ slug: string }> 
           </nav>
 
           <div className="flex flex-col gap-6 md:flex-row md:items-center">
-            <UniversityMonogram name={uni.shortName} className="size-24 shrink-0 rounded-3xl text-3xl" />
+            <UniversityLogo name={uni.shortName} logo={uni.logo} className="size-24 shrink-0 rounded-3xl text-3xl" logoClassName="h-24 w-52 shrink-0 rounded-3xl" />
             <div className="min-w-0">
               <div className="flex flex-wrap gap-2">
                 <span className="rounded-full bg-gold-300/15 px-3 py-1 text-xs font-bold text-gold-200">{uni.type}</span>
@@ -123,7 +123,7 @@ async function UniversityDetail({ params }: { params: Promise<{ slug: string }> 
               </div>
               <h1 className="mt-3 text-3xl leading-tight font-extrabold sm:text-4xl lg:text-5xl">{uni.name}</h1>
               <p className="mt-3 flex items-center gap-2 text-navy-100">
-                <MapPin className="size-4.5 text-sea-300" /> {uni.city}, {uni.state} · Est. {uni.established}
+                <MapPin className="size-4.5 text-sea-300" /> {uni.city}, {uni.state}{uni.established ? ` · Est. ${uni.established}` : ""}
               </p>
             </div>
           </div>

@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { useEnquiry } from "@/components/forms/EnquiryProvider";
 
-type Uni = { name: string; shortName: string; city: string; state: string };
+type Uni = { name: string; shortName: string; city: string; state: string; logo?: string };
 
 export function EnquireButton({
   university,

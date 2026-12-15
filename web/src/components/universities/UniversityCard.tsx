@@ -6,7 +6,7 @@ import type { University } from "@/lib/data/universities";
 import { toneClasses } from "@/lib/data/streams";
 import { cn } from "@/lib/utils";
 import { useEnquiry } from "@/components/forms/EnquiryProvider";
-import { UniversityMonogram } from "./UniversityMonogram";
+import { UniversityLogo } from "./UniversityLogo";
 
 // Brand-palette banners, picked per university so neighbouring cards differ.
 const banners = [
@@ -24,7 +24,7 @@ export function UniversityCard({ uni }: { uni: University }) {
   const tone = toneClasses.navy;
   const banner = banners[hash(uni.slug) % banners.length];
   const enquire = () =>
-    openEnquiry({ university: { name: uni.name, shortName: uni.shortName, city: uni.city, state: uni.state } });
+    openEnquiry({ university: { name: uni.name, shortName: uni.shortName, city: uni.city, state: uni.state, logo: uni.logo } });
 
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:border-navy-200 hover:shadow-lift">
@@ -35,9 +35,11 @@ export function UniversityCard({ uni }: { uni: University }) {
         <div className="absolute top-3 left-3 flex gap-1.5">
           <span className="rounded-full bg-white/20 px-2.5 py-1 text-[0.68rem] font-bold tracking-wide text-white backdrop-blur">{uni.type}</span>
         </div>
-        <span className="absolute top-3 right-3 flex items-center gap-1 rounded-full bg-navy-950/25 px-2.5 py-1 text-[0.68rem] font-semibold text-white backdrop-blur">
-          <CalendarDays className="size-3" /> Est. {uni.established}
-        </span>
+        {uni.established && (
+          <span className="absolute top-3 right-3 flex items-center gap-1 rounded-full bg-navy-950/25 px-2.5 py-1 text-[0.68rem] font-semibold text-white backdrop-blur">
+            <CalendarDays className="size-3" /> Est. {uni.established}
+          </span>
+        )}
 
         {/* Hover reveal: quick facts + CTA (desktop). On touch screens the buttons below do the job. */}
         <div className="absolute inset-0 hidden translate-y-full flex-col justify-center bg-navy-950/92 px-5 text-white transition-transform duration-300 ease-out group-hover:translate-y-0 group-focus-within:translate-y-0 md:flex">
@@ -47,7 +49,7 @@ export function UniversityCard({ uni }: { uni: University }) {
       </div>
 
       <div className="relative flex flex-1 flex-col px-5 pb-5">
-        <UniversityMonogram name={uni.shortName} className="-mt-8 size-16 text-lg" />
+        <UniversityLogo name={uni.shortName} logo={uni.logo} className="-mt-8 size-16 text-lg" logoClassName="-mt-8 h-16 w-36" />
         <h3 className="mt-3 text-lg leading-snug font-bold text-navy-950">
           <Link href={`/universities/${uni.slug}`} className="after:absolute after:inset-0 after:content-['']">
             {uni.name}

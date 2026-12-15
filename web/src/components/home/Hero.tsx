@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 import type { University } from "@/lib/data/universities";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { useEnquiry } from "@/components/forms/EnquiryProvider";
-import { UniversityMonogram } from "@/components/universities/UniversityMonogram";
+import { UniversityLogo } from "@/components/universities/UniversityLogo";
 
 const popular = ["B.Tech", "MBA", "BBA", "MBBS", "Law", "Design"];
 
@@ -144,7 +144,7 @@ export function Hero({ featured: featuredUniversities }: { featured: University[
                   transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                   className="flex items-center gap-4 rounded-2xl bg-white p-4 text-navy-950 shadow-lift"
                 >
-                  <UniversityMonogram name={u.shortName} className="size-14 shrink-0" />
+                  <UniversityLogo name={u.shortName} logo={u.logo} className="size-14 shrink-0" logoClassName="h-14 w-24 shrink-0" />
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-bold">{u.name}</p>
                     <p className="mt-0.5 flex items-center gap-1 text-sm text-muted">

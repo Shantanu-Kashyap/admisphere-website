@@ -8,8 +8,8 @@ export const site = {
   description:
     "Admisphere is an education advisory and university admission guidance platform helping students explore universities, discover courses and get expert, personalised guidance — plus jobs & internships in Patna.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-  phones: ["9031076891", "9031076892"],
-  whatsapp: "919117019111", // temporary — confirm the final WhatsApp number
+  phones: ["9031838881", "9031838883"],
+  whatsapp: "919031838881",
   email: "admisphere.careers@gmail.com",
   city: "Patna, Bihar",
   address: {

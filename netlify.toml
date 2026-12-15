@@ -17,3 +17,11 @@
 # proxy work.
 [[plugins]]
   package = "@netlify/plugin-nextjs"
+
+# One public address: the old Netlify URL forwards to the real domain. Forms
+# would fail there anyway, since Turnstile only allows admisphere.in.
+[[redirects]]
+  from = "https://admisphere.netlify.app/*"
+  to = "https://admisphere.in/:splat"
+  status = 301
+  force = true

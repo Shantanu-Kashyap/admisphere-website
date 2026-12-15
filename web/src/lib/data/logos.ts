@@ -51,6 +51,7 @@ const bundled = new Set([
   "nirma-university",
   "nmims-mumbai",
   "op-jindal-global-university",
+  "parul-university",
   "pearl-academy",
   "punjab-agricultural-university",
   "quantum-university",

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import {
   Award,
   BadgeCheck,
@@ -39,35 +38,15 @@ export async function generateMetadata({ params }: PageProps<"/universities/[slu
   };
 }
 
-export default function UniversityPage({ params }: PageProps<"/universities/[slug]">) {
-  // Reading params inside Suspense keeps the route's shared App Shell instant.
-  return (
-    <Suspense fallback={<DetailSkeleton />}>
-      <UniversityDetail params={params} />
-    </Suspense>
-  );
-}
+/*
+ * Render this route as one complete static page, at build time or on first
+ * visit for colleges added later. Streaming it behind a Suspense shell broke on
+ * Netlify: regenerating the page after an admin edit returned a 500.
+ */
+export const ensureStatic = "navigation";
+export const instant = false;
 
-function DetailSkeleton() {
-  return (
-    <>
-      <section className="bg-hero pt-28 pb-14 sm:pt-32">
-        <div className="container-x">
-          <div className="h-4 w-48 animate-pulse rounded bg-white/10" />
-          <div className="mt-8 flex items-center gap-6">
-            <div className="size-24 animate-pulse rounded-3xl bg-white/10" />
-            <div className="h-12 w-2/3 animate-pulse rounded-xl bg-white/10" />
-          </div>
-        </div>
-      </section>
-      <div className="container-x py-12">
-        <div className="h-96 animate-pulse rounded-3xl bg-canvas" />
-      </div>
-    </>
-  );
-}
-
-async function UniversityDetail({ params }: { params: Promise<{ slug: string }> }) {
+export default async function UniversityPage({ params }: PageProps<"/universities/[slug]">) {
   const { slug } = await params;
   const uni = await getUniversity(slug);
   if (!uni) notFound();

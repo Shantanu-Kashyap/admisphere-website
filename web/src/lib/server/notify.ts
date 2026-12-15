@@ -1,6 +1,6 @@
 import "server-only";
 import type { LeadType } from "@/lib/validation";
-import { site } from "@/lib/site";
+import { fullAddress, site, whatsappLink } from "@/lib/site";
 
 type Lead = { type: LeadType; data: Record<string, unknown>; page?: string; cv?: { filename: string; content: Buffer } };
 
@@ -114,4 +114,49 @@ export async function emailLead(lead: Lead): Promise<boolean> {
   });
   if (!sent) console.info(`[leads] RESEND_API_KEY not set — ${lead.type} lead logged only:`, lead.data);
   return sent;
+}
+
+const thanks: Record<LeadType, { subject: string; about: string; next: string }> = {
+  enquiry: { subject: "We've received your enquiry", about: "your enquiry", next: "Our counsellor will contact you shortly to discuss courses, eligibility, fees and the next steps." },
+  registration: { subject: "Your registration is complete", about: "your registration", next: "Our counsellor will review your goals and contact you with suitable university options." },
+  partner: { subject: "We've received your partnership request", about: "your partnership request", next: "Our team will contact you shortly to take the conversation forward." },
+  contact: { subject: "We've received your message", about: "your message", next: "Our team will reply to you shortly." },
+  career: {
+    subject: "We've received your application",
+    about: "your application and CV",
+    next: "If your profile matches an opening, our team or the employer will contact you. Selection is subject to the employer's process, and no job or placement is guaranteed.",
+  },
+};
+
+/**
+ * Thank-you email to the person who filled the form. Returns false when there is no
+ * address, or while mail is still sent from resend.dev, which only reaches our own inbox.
+ * Only a cleaned first name is echoed back, so the form can't be used to mail out someone's text.
+ */
+export async function emailConfirmation({ type, data }: Lead): Promise<boolean> {
+  const to = typeof data.email === "string" ? data.email : "";
+  const from = process.env.EMAIL_FROM;
+  if (!to || !from || from.includes("resend.dev")) return false;
+  const first = String(data.name ?? "").trim().split(/\s+/)[0].replace(/[^\p{L}\p{M}'-]/gu, "").slice(0, 30);
+  const t = thanks[type];
+  return sendEmail({
+    to: [to],
+    replyTo: site.email,
+    subject: `${t.subject} | Admisphere`,
+    html: `<div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:auto;color:#0b1630;line-height:1.6">
+  <div style="background:#0d1e44;color:#fff;padding:22px 24px;border-radius:12px 12px 0 0">
+    <div style="font-size:20px;font-weight:700">Admisphere</div>
+    <div style="font-size:13px;color:#fcc94d;margin-top:2px">${site.tagline}</div>
+  </div>
+  <div style="border:1px solid #e3e9f3;border-top:0;padding:24px;border-radius:0 0 12px 12px">
+    <p style="margin-top:0">Hi ${esc(first || "there")},</p>
+    <p>Thank you for contacting Admisphere. We have received ${t.about}.</p>
+    <p>${t.next}</p>
+    <p style="margin:24px 0"><a href="${whatsappLink()}" style="background:#f8b525;color:#07122b;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none">Chat with us on WhatsApp</a></p>
+    <p>You can also call ${site.phones.join(" or ")}, or simply reply to this email.</p>
+    <p style="margin-bottom:0">Team Admisphere</p>
+  </div>
+  <p style="color:#5b6b86;font-size:12px;text-align:center">${fullAddress}<br>You received this because this email address was entered in a form on <a href="${site.url}" style="color:#5b6b86">our website</a>. If it wasn't you, please ignore it.</p>
+</div>`,
+  });
 }

@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { CV_MAX_BYTES, isAllowedCv, leadSchemas, type LeadType } from "@/lib/validation";
-import { emailLead } from "@/lib/server/notify";
+import { emailConfirmation, emailLead } from "@/lib/server/notify";
 import { markEmailed, saveLead } from "@/lib/server/leads";
 import { verifyTurnstile } from "@/lib/server/turnstile";
 
@@ -75,6 +75,9 @@ export async function POST(req: NextRequest) {
   if (!id && !sent && (process.env.NODE_ENV === "production" || saved.status === "rejected" || emailed.status === "rejected")) {
     return NextResponse.json({ error: "We couldn't submit your form right now. Please call or WhatsApp us." }, { status: 503 });
   }
+
+  // The lead is safe by now, so a failed thank-you email must not fail the submission.
+  await emailConfirmation(lead).catch((err) => console.error("[leads] confirmation failed", err));
 
   return NextResponse.json({ ok: true });
 }

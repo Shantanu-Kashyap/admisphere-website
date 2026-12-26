@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     siteName: site.legalName,
     title: "Admisphere — Find Your Dream University. Shape Your Future.",
     description: site.description,
-    images: [{ url: "/brand/admisphere-logo.png", width: 900, height: 565, alt: "Admisphere Education Advisory" }],
+    images: [{ url: "/brand/admisphere-og.jpg", width: 1200, height: 630, alt: "Admisphere Education Advisory" }],
     locale: "en_IN",
   },
 };

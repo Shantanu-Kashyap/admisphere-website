@@ -1219,6 +1219,29 @@ export const universities: University[] = [
     highlights: ["Campuses in Greater Noida, Gurugram & Lodhi Road, Delhi", "B.Tech CSE from ₹2.75 L per year", "Institution legacy since 1993"],
     about: "IILM, established in 1993, runs universities in Greater Noida and Gurugram with management, engineering, law, design and liberal arts programmes.",
   },
+  {
+    slug: "pimpri-chinchwad-university",
+    name: "Pimpri Chinchwad University",
+    shortName: "PCU Pune",
+    city: "Pune",
+    state: "Maharashtra",
+    type: "Private",
+    established: 2024,
+    streams: ["engineering", "management", "commerce", "design", "science-arts", "law", "pharmacy"],
+    programs: ["B.Tech", "M.Tech", "BCA", "MCA", "BBA", "MBA", "B.Des", "M.Des", "B.Sc", "M.Sc", "BA LLB", "LLB", "LLM", "B.Pharm", "D.Pharm", "B.Voc", "PhD"],
+    exams: ["MHT CET", "JEE Main", "PERA CET", "CUET", "CAT", "XAT", "CMAT", "PCU Entrance Test"],
+    fees: { amount: "₹1.5 – 2.4 L", basis: "per year (B.Tech)" },
+    highlights: [
+      "B.Tech CSE (AI-ML / AI-DS) ₹2.4 L, Mechatronics and E&TC (Semiconductor) ₹1.5 L per year",
+      "MBA ₹2.6 L per year; International Business and Business Analytics & AI ₹3.7 L",
+      "BBA and BCA ₹1.25 L, MCA ₹1.6 L, B.Des ₹3 L per year",
+      "Law (BA LLB ₹85,000) and Pharmacy (B.Pharm ₹1.6 L, D.Pharm ₹60,000) per year",
+      "On-campus hostel ₹85,000 per year; application fee ₹1,000",
+      "Run by Pimpri Chinchwad Education Trust (PCET), in education since 1990",
+    ],
+    about:
+      "Pimpri Chinchwad University (PCU) was established in 2024 under Maharashtra Act No. VIII of 2024 by the Pimpri Chinchwad Education Trust, which has run institutes in Pune for over 35 years. Its 30+ acre campus at Sate, Maval sits in the Pune–Pimpri Chinchwad industrial corridor. PCU offers engineering, computer applications, management, design, sciences, law, media, pharmacy, B.Voc and PhD programmes, with fees for 2026-27 ranging from ₹60,000 (D.Pharm) to ₹3.7 L (MBA International) per year.",
+  },
 ];
 
 export const featuredUniversities = universities.filter((u) => u.featured);
